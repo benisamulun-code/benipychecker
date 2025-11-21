@@ -1,0 +1,199 @@
+[
+  {
+    "category": "ACCOUNT FACTORS",
+    "weight_percent": 25,
+    "factors": [
+      {
+        "name": "Возраст аккаунта",
+        "weight_percent": 8,
+        "criteria": [
+          {"value": "< 7 дней", "points": 50},
+          {"value": "7-30 дней", "points": 30},
+          {"value": "1-3 месяца", "points": 15},
+          {"value": "3-6 месяцев", "points": 5},
+          {"value": "6+ месяцев", "points": 0}
+        ]
+      },
+      {
+        "name": "KYC статус",
+        "weight_percent": 7,
+        "criteria": [
+          {"value": "Без KYC", "points": 40},
+          {"value": "Базовый KYC", "points": 10},
+          {"value": "Полный KYC", "points": 0},
+          {"value": "Institutional KYC", "points": -5}
+        ]
+      },
+      {
+        "name": "География/IP",
+        "weight_percent": 5,
+        "criteria": [
+          {"value": "VPN/Proxy", "points": 35},
+          {"value": "Санкционные страны", "points": 25},
+          {"value": "Развивающиеся страны", "points": 10},
+          {"value": "Развитые страны", "points": 5},
+          {"value": "Корпоративные IP", "points": -5}
+        ]
+      },
+      {
+        "name": "UI vs API активность",
+        "weight_percent": 5,
+        "criteria": [
+          {"value": "Только API", "points": 45},
+          {"value": "90%+ API", "points": 25},
+          {"value": "50-90% API", "points": 10},
+          {"value": "Преимущественно UI", "points": 2},
+          {"value": "Только UI", "points": 0}
+        ]
+      }
+    ]
+  },
+  {
+    "category": "TRADING PATTERNS",
+    "weight_percent": 30,
+    "factors": [
+      {
+        "name": "Временные паттерны",
+        "weight_percent": 8,
+        "criteria": [
+          {"value": "Торговля 24/7", "points": 20},
+          {"value": "Одинаковые интервалы", "points": 25},
+          {"value": "Нет пауз 6+ часов", "points": 15},
+          {"value": "Высокая активность в выходные", "points": 10}
+        ]
+      },
+      {
+        "name": "Размеры/частота сделок",
+        "weight_percent": 10,
+        "criteria": [
+          {"value": "Одинаковые размеры позиций", "points": 30},
+          {"value": ">50 сделок в час", "points": 20},
+          {"value": "Только ровные суммы ($10, $20, $50)", "points": 15},
+          {"value": "Нет микропозиций", "points": 10}
+        ]
+      },
+      {
+        "name": "Торговые инструменты",
+        "weight_percent": 7,
+        "criteria": [
+          {"value": "Только фьючерсы", "points": 15},
+          {"value": "Одна торговая пара", "points": 20},
+          {"value": "Нет спот-торговли", "points": 10},
+          {"value": "Всегда максимальное плечо", "points": 15}
+        ]
+      },
+      {
+        "name": "Винрейт",
+        "weight_percent": 5,
+        "criteria": [
+          {"value": ">75%", "points": 35},
+          {"value": "65-75%", "points": 20},
+          {"value": "55-65%", "points": 5},
+          {"value": "45-55%", "points": 0},
+          {"value": "<45%", "points": 10}
+        ]
+      }
+    ]
+  },
+  {
+    "category": "FINANCIAL BEHAVIOR",
+    "weight_percent": 20,
+    "factors": [
+      {
+        "name": "Депозиты/выводы",
+        "weight_percent": 8,
+        "criteria": [
+          {"value": "Немедленные выводы после профита", "points": 25},
+          {"value": "Ровные суммы выводов", "points": 10},
+          {"value": ">3 выводов в неделю", "points": 15},
+          {"value": "Ratio вывод/депозит >0.8", "points": 20}
+        ]
+      },
+      {
+        "name": "Объемы торговли",
+        "weight_percent": 7,
+        "criteria": [
+          {"value": "Скачок объема >10x от среднего", "points": 30},
+          {"value": "Резкий рост без градации", "points": 20},
+          {"value": "Непоследовательность объемов", "points": 15}
+        ]
+      },
+      {
+        "name": "Баланс-менеджмент",
+        "weight_percent": 5,
+        "criteria": [
+          {"value": "Всегда используешь весь баланс", "points": 20},
+          {"value": "Нет резервов средств", "points": 15},
+          {"value": "Минимальный буфер баланса", "points": 10}
+        ]
+      }
+    ],
+    "note": "ВАЖНО: Размер профита НЕ влияет на риск-скор (0 очков)"
+  },
+  {
+    "category": "TECHNICAL SIGNALS",
+    "weight_percent": 15,
+    "factors": [
+      {
+        "name": "API поведение",
+        "weight_percent": 8,
+        "criteria": [
+          {"value": "Одинаковая латентность", "points": 25},
+          {"value": "Нет случайных задержек", "points": 20},
+          {"value": "Всегда perfect execution", "points": 15},
+          {"value": "Стабильная частота API", "points": 10}
+        ]
+      },
+      {
+        "name": "Браузерные сигналы",
+        "weight_percent": 4,
+        "criteria": [
+          {"value": "Автоматизация браузера НЕ обнаружена", "points": 0},
+          {"value": "Человекоподобные движения мыши", "points": 0},
+          {"value": "Естественное выполнение JS", "points": 0}
+        ]
+      },
+      {
+        "name": "Реакция на события",
+        "weight_percent": 3,
+        "criteria": [
+          {"value": "Мгновенная реакция <1 сек", "points": 20},
+          {"value": "Слишком точная корреляция с новостями", "points": 15},
+          {"value": "Точное попадание в уровни", "points": 10}
+        ]
+      }
+    ]
+  },
+  {
+    "category": "EXTERNAL DATA",
+    "weight_percent": 10,
+    "factors": [
+      {
+        "name": "AML/Blockchain",
+        "weight_percent": 6,
+        "criteria": [
+          {"value": "Dirty crypto score >20", "points": 30},
+          {"value": "Использование миксеров", "points": 40},
+          {"value": "Частые переводы между биржами", "points": 15}
+        ]
+      },
+      {
+        "name": "Социальные сигналы",
+        "weight_percent": 2,
+        "criteria": [
+          {"value": "Нет присутствия в соцсетях", "points": 5},
+          {"value": "Низкая репутация email", "points": 10},
+          {"value": "Нет верификации телефона", "points": 15}
+        ]
+      },
+      {
+        "name": "Макро-индикаторы",
+        "weight_percent": 2,
+        "criteria": [
+          {"value": "Торговля только в волатильность", "points": 10},
+          {"value": "Высокая корреляция с другими ботами", "points": 15}
+        ]
+      }
+    ]
+  }
+]
